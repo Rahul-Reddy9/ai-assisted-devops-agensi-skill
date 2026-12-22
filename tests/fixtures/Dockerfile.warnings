@@ -1,0 +1,11 @@
+﻿FROM python:latest
+
+WORKDIR /app
+
+RUN sudo apt-get update
+
+COPY . .
+
+EXPOSE 8080
+
+CMD ["python", "app.py"]

@@ -1,0 +1,20 @@
+﻿AI-Assisted DevOps Agensi Skill
+
+This skill is a standalone companion inspired by the AI-Assisted DevOps
+educational project by Abhishek Veeramalla.
+
+Upstream project:
+https://github.com/iam-veeramalla/ai-assisted-devops
+
+Standalone skill repository:
+https://github.com/Rahul-Reddy9/ai-assisted-devops-agensi-skill
+
+The standalone skill includes Python static validation scripts, reusable
+templates, automated tests, and documentation.
+
+The original project and its contributors retain their applicable
+copyrights and licensing rights.
+
+No endorsement by the upstream project authors is implied.
+
+See LICENSE for applicable license terms.

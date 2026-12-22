@@ -1,0 +1,29 @@
+﻿# Multi-stage-ready baseline for a Python application.
+# Replace application paths and dependency files as required.
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Create a dedicated non-root user.
+RUN groupadd --system appgroup \
+    && useradd --system --gid appgroup --create-home appuser
+
+# Install dependencies separately to improve build caching.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application source.
+COPY app/ ./app/
+
+# Run as an unprivileged user.
+RUN chown -R appuser:appgroup /app
+USER appuser
+
+EXPOSE 8000
+
+# Adjust this command to match the application entry point.
+CMD ["python", "-m", "app"]
